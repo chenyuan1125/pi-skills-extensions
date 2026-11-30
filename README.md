@@ -7,9 +7,11 @@
 ```text
 pi-skills-extensions/
 ├── skills/
-│   └── task-skill-advisor/
-│       ├── SKILL.md
-│       └── scripts/task_ledger.py
+│   ├── task-skill-advisor/
+│   │   ├── SKILL.md
+│   │   └── scripts/task_ledger.py
+│   └── tech-doc-writer/
+│       └── SKILL.md
 ├── extensions/
 │   └── task-skill-advisor.ts
 ├── .gitignore
@@ -21,9 +23,10 @@ pi-skills-extensions/
 | 类型 | 名称 | 作用 |
 |---|---|---|
 | Skill | `task-skill-advisor` | 判断任务类型、维护台账、在重复任务达到阈值时建议固化为 skill |
+| Skill | `tech-doc-writer` | 写简洁、证据优先的中文技术文档（部署/评测/替换/README） |
 | Extension | `task-skill-advisor.ts` | 每次请求自动记录类型；支持每 7 天用模型复审记录并建议 workflow |
 
-两者共用台账 `~/.pi/agent/skill-advisor/ledger.json`；扩展是自动执行入口，skill 提供规则与手动命令。
+扩展与 task-skill-advisor skill 共用台账 `~/.pi/agent/skill-advisor/ledger.json`；扩展是自动执行入口，skill 提供规则与手动命令。
 
 ## 安装
 
@@ -33,10 +36,19 @@ cd pi-skills-extensions
 
 mkdir -p ~/.pi/agent/skills ~/.pi/agent/extensions
 ln -sfn "$PWD/skills/task-skill-advisor" ~/.pi/agent/skills/task-skill-advisor
+ln -sfn "$PWD/skills/tech-doc-writer" ~/.pi/agent/skills/tech-doc-writer
 ln -sfn "$PWD/extensions/task-skill-advisor.ts" ~/.pi/agent/extensions/task-skill-advisor.ts
 ```
 
 新开 pi 会话，或执行 `/reload`。
+
+## tech-doc-writer
+
+写作规范型 skill：按文档目的组织结构，不套固定模板；结论先行、数字带口径、命令可执行、限制与回滚写清。
+
+```text
+/skill:tech-doc-writer 写一份 <主题> 文档
+```
 
 ## task-skill-advisor 配置
 
