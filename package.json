@@ -1,0 +1,10 @@
+{
+  "name": "pi-skills-extensions",
+  "version": "0.1.0",
+  "description": "Pi agent skills and extensions: task-skill-advisor, tech-doc-writer",
+  "keywords": ["pi-package"],
+  "pi": {
+    "extensions": ["./extensions"],
+    "skills": ["./skills"]
+  }
+}
