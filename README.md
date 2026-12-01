@@ -12,7 +12,7 @@ pi-skills-extensions/
 │   │   └── scripts/task_ledger.py
 │   └── tech-doc-writer/
 │       ├── SKILL.md
-│       └── references/eval-report-example.md
+│       └── references/benchmark-report-example.md
 ├── extensions/
 │   └── task-skill-advisor.ts
 ├── .gitignore
