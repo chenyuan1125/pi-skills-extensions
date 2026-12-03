@@ -5,7 +5,7 @@
 ## 目录结构
 
 ```text
-pi-skills-extensions/
+lee-skills/
 ├── skills/
 │   ├── storage-audit/
 │   │   └── SKILL.md
@@ -35,8 +35,8 @@ pi-skills-extensions/
 ## 安装
 
 ```bash
-git clone https://github.com/chenyuan1125/pi-skills-extensions.git
-cd pi-skills-extensions
+git clone https://github.com/chenyuan1125/lee-skills.git
+cd lee-skills
 
 mkdir -p ~/.pi/agent/skills ~/.pi/agent/extensions
 ln -sfn "$PWD/skills/task-skill-advisor" ~/.pi/agent/skills/task-skill-advisor
