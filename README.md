@@ -7,6 +7,8 @@
 ```text
 pi-skills-extensions/
 ├── skills/
+│   ├── storage-audit/
+│   │   └── SKILL.md
 │   ├── task-skill-advisor/
 │   │   ├── SKILL.md
 │   │   └── scripts/task_ledger.py
@@ -24,6 +26,7 @@ pi-skills-extensions/
 | 类型 | 名称 | 作用 |
 |---|---|---|
 | Skill | `task-skill-advisor` | 判断任务类型、维护台账、在重复任务达到阈值时建议固化为 skill |
+| Skill | `storage-audit` | 整理目录结构 + 清冗余/过期/agent 产物；三档：安全区自删、判定明确的进暂存区隔离、目录结构一键整理（带撤回脚本） |
 | Skill | `tech-doc-writer` | 写简洁、证据优先的中文技术文档（部署/评测/替换/README） |
 | Extension | `task-skill-advisor.ts` | 每次请求自动记录类型；支持每 7 天用模型复审记录并建议 workflow |
 
@@ -37,14 +40,23 @@ cd pi-skills-extensions
 
 mkdir -p ~/.pi/agent/skills ~/.pi/agent/extensions
 ln -sfn "$PWD/skills/task-skill-advisor" ~/.pi/agent/skills/task-skill-advisor
+ln -sfn "$PWD/skills/storage-audit" ~/.pi/agent/skills/storage-audit
 ln -sfn "$PWD/skills/tech-doc-writer" ~/.pi/agent/skills/tech-doc-writer
 ln -sfn "$PWD/extensions/task-skill-advisor.ts" ~/.pi/agent/extensions/task-skill-advisor.ts
 ```
 
 新开 pi 会话，或执行 `/reload`。
 
-## tech-doc-writer
+## storage-audit
 
+存储治理型 skill，目标是整理目录结构并清理 agent 生成的文件。按七类判据扫描（重复 / 可重建 / 过期 / 一次性脚本 / agent 产物 / 废日志 / 小碎渣），分三档处置：安全区直接清；判定明确但值钱的移进根外的暂存区（隔离，可一键撤回或清空）；目录结构直接整理（`mv` / `git mv` + manifest，报告附撤回脚本）。只有目标冲突、归位有歧义、要改代码语义、涉及数据权重这四类才停下来问。
+
+```text
+/skill:storage-audit 看看这个仓库哪些文件能删，重点是 agent 留下的临时脚本
+/skill:storage-audit /data 用了 80%，找冗余
+```
+
+## tech-doc-writer
 写作规范型 skill：按文档目的组织结构，不套固定模板；结论先行、数字带口径、命令可执行、限制与回滚写清。
 
 ```text
